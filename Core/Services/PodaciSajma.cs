@@ -3,6 +3,8 @@ using Core.Model;
 
 namespace Core.Services;
 
+using Core.Observer;
+
 public class PodaciSajma
 {
     public AdresaDAO Adrese { get; }
@@ -14,6 +16,8 @@ public class PodaciSajma
     public KnjigaAutorDAO KnjigeAutori { get; }
     public IzdavacAutorDAO IzdavaciAutori { get; }
     public StavkaListeZeljaDAO ListaZelja { get; }
+    public Subject PodaciSubject { get; }
+
 
     public PodaciSajma()
     {
@@ -26,6 +30,7 @@ public class PodaciSajma
         KnjigeAutori = new KnjigaAutorDAO();
         IzdavaciAutori = new IzdavacAutorDAO();
         ListaZelja = new StavkaListeZeljaDAO();
+        PodaciSubject = new Subject();
 
         Povezi();
     }
@@ -102,5 +107,7 @@ public class PodaciSajma
             posetilac.ListaZelja.Add(knjiga);
             knjiga.PosetiociListaZelja.Add(posetilac);
         }
+
+        PodaciSubject.NotifyObservers();
     }
 }
