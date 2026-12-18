@@ -1,24 +1,63 @@
-﻿using System.Text;
+﻿using System.Collections.ObjectModel;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using Core.Model;
+using Core.Services;
+using WpfClient.Controllers;
+using WpfClient.DTO;
 
-namespace WpfClient
+namespace WpfClient;
+
+// Preuzeto sa vezbi (MVCExample)
+public partial class MainWindow : Window
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    public ObservableCollection<AutorDTO> Autori { get; set; }
+    public AutorDTO? IzabraniAutor { get; set; }
+    public ObservableCollection<KnjigaDTO> Knjige { get; set; }
+    public KnjigaDTO? IzabranaKnjiga { get; set; }
+
+    private readonly AutorController _autorController;
+    private readonly KnjigaController _knjigaController;
+
+    public MainWindow()
     {
-        public MainWindow()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+
+        Width = SystemParameters.PrimaryScreenWidth * 3 / 4;
+        Height = SystemParameters.PrimaryScreenHeight * 3 / 4;
+
+        PodaciSajma podaci = new PodaciSajma();
+        _autorController = new AutorController(podaci);
+        _knjigaController = new KnjigaController(podaci);
+
+        Autori = new ObservableCollection<AutorDTO>();
+        Knjige = new ObservableCollection<KnjigaDTO>();
+        Update();
+
+        DataContext = this;
+    }
+
+    public void Update()
+    {
+        Autori.Clear();
+        foreach (Autor autor in _autorController.DobaviSve()) Autori.Add(new AutorDTO(autor));
+
+        Knjige.Clear();
+        foreach (Knjiga knjiga in _knjigaController.DobaviSve()) Knjige.Add(new KnjigaDTO(knjiga));
+    }
+
+    private void Novi_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    private void Izmeni_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    private void Obrisi_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    private void Pretrazi_Click(object sender, RoutedEventArgs e)
+    {
     }
 }
