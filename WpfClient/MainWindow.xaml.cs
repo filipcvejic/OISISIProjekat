@@ -150,6 +150,19 @@ public partial class MainWindow : Window, IObserver
 
     private void Izmeni_Click(object sender, RoutedEventArgs e)
     {
+        if (tabovi.SelectedItem == tabPosetioci)
+        {
+            Posetilac? posetilac = IzabraniPosetilac == null ? null : _posetilacController.PronadjiPoId(IzabraniPosetilac.Id);
+            if (posetilac == null)
+            {
+                MessageBox.Show("Izaberite posetioca u tabeli.", "Izmena", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            IzmeniPosetioca prozor = new IzmeniPosetioca(_posetilacController, posetilac);
+            prozor.Owner = this;
+            prozor.ShowDialog();
+        }
     }
 
     private void Obrisi_Click(object sender, RoutedEventArgs e)

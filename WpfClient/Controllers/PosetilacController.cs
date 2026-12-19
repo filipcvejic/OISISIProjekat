@@ -20,9 +20,20 @@ public class PosetilacController
         return _posetilacServis.DobaviSve();
     }
 
+    public Posetilac? PronadjiPoId(int id)
+    {
+        return _posetilacServis.PronadjiPoId(id);
+    }
+
     public void Dodaj(Posetilac posetilac, Adresa adresa)
     {
         posetilac.AdresaId = _adresaServis.PronadjiIliDodaj(adresa).Id;
         _posetilacServis.Dodaj(posetilac);
+    }
+
+    public void Izmeni(Posetilac posetilac, Adresa adresa)
+    {
+        posetilac.AdresaId = _adresaServis.PronadjiIliDodaj(adresa).Id;
+        _posetilacServis.Izmeni(posetilac);
     }
 }
