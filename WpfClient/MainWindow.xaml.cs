@@ -140,14 +140,126 @@ public partial class MainWindow : Window, IObserver
 
     private void Novi_Click(object sender, RoutedEventArgs e)
     {
+        if (tabovi.SelectedItem == tabPosetioci)
+        {
+            DodajPosetioca prozor = new DodajPosetioca(_posetilacController);
+            prozor.Owner = this;
+            prozor.ShowDialog();
+        }
+        else if (tabovi.SelectedItem == tabAutori)
+        {
+            DodajAutora prozor = new DodajAutora(_autorController);
+            prozor.Owner = this;
+            prozor.ShowDialog();
+        }
+        else if (tabovi.SelectedItem == tabKnjige)
+        {
+            DodajKnjigu prozor = new DodajKnjigu(_knjigaController);
+            prozor.Owner = this;
+            prozor.ShowDialog();
+        }
     }
 
     private void Izmeni_Click(object sender, RoutedEventArgs e)
     {
+        if (tabovi.SelectedItem == tabPosetioci)
+        {
+            Posetilac? posetilac = IzabraniPosetilac == null ? null : _posetilacController.PronadjiPoId(IzabraniPosetilac.Id);
+            if (posetilac == null)
+            {
+                MessageBox.Show("Izaberite posetioca u tabeli.", "Izmena", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            IzmeniPosetioca prozor = new IzmeniPosetioca(_posetilacController, posetilac);
+            prozor.Owner = this;
+            prozor.ShowDialog();
+        }
+        else if (tabovi.SelectedItem == tabAutori)
+        {
+            Autor? autor = IzabraniAutor == null ? null : _autorController.PronadjiPoId(IzabraniAutor.Id);
+            if (autor == null)
+            {
+                MessageBox.Show("Izaberite autora u tabeli.", "Izmena", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            IzmeniAutora prozor = new IzmeniAutora(_autorController, autor);
+            prozor.Owner = this;
+            prozor.ShowDialog();
+        }
+        else if (tabovi.SelectedItem == tabKnjige)
+        {
+            Knjiga? knjiga = IzabranaKnjiga == null ? null : _knjigaController.PronadjiPoId(IzabranaKnjiga.Id);
+            if (knjiga == null)
+            {
+                MessageBox.Show("Izaberite knjigu u tabeli.", "Izmena", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            IzmeniKnjigu prozor = new IzmeniKnjigu(_knjigaController, knjiga);
+            prozor.Owner = this;
+            prozor.ShowDialog();
+        }
     }
 
     private void Obrisi_Click(object sender, RoutedEventArgs e)
     {
+        if (tabovi.SelectedItem == tabPosetioci)
+        {
+            if (IzabraniPosetilac == null)
+            {
+                MessageBox.Show("Izaberite posetioca u tabeli.", "Brisanje", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBoxResult odgovor = MessageBox.Show(
+                $"Da li ste sigurni da želite da obrišete posetioca {IzabraniPosetilac.Ime} {IzabraniPosetilac.Prezime}?",
+                "Brisanje posetioca", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (odgovor == MessageBoxResult.Yes)
+            {
+                _posetilacController.Obrisi(IzabraniPosetilac.Id);
+            }
+        }
+        else if (tabovi.SelectedItem == tabAutori)
+        {
+            if (IzabraniAutor == null)
+            {
+                MessageBox.Show("Izaberite autora u tabeli.", "Brisanje", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBoxResult odgovor = MessageBox.Show(
+                $"Da li ste sigurni da želite da obrišete autora {IzabraniAutor.Ime} {IzabraniAutor.Prezime}?",
+                "Brisanje autora", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (odgovor == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    _autorController.Obrisi(IzabraniAutor.Id);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    MessageBox.Show(ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        else if (tabovi.SelectedItem == tabKnjige)
+        {
+            if (IzabranaKnjiga == null)
+            {
+                MessageBox.Show("Izaberite knjigu u tabeli.", "Brisanje", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBoxResult odgovor = MessageBox.Show(
+                $"Da li ste sigurni da želite da obrišete knjigu \"{IzabranaKnjiga.Naziv}\"?",
+                "Brisanje knjige", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (odgovor == MessageBoxResult.Yes)
+            {
+                _knjigaController.Obrisi(IzabranaKnjiga.Id);
+            }
+        }
     }
 
     private void Pretrazi_Click(object sender, RoutedEventArgs e)

@@ -26,6 +26,13 @@ public class AdresaServis
         return _podaci.Adrese.Dodaj(adresa);
     }
 
+    public Adresa PronadjiIliDodaj(Adresa adresa)
+    {
+        Adresa? postojeca = _podaci.Adrese.DobaviSve().Find(a => a.Ulica == adresa.Ulica && a.Broj == adresa.Broj
+                                                                 && a.Grad == adresa.Grad && a.Drzava == adresa.Drzava);
+        return postojeca ?? _podaci.Adrese.Dodaj(adresa);
+    }
+
     public Adresa? Izmeni(Adresa adresa)
     {
         return _podaci.Adrese.Izmeni(adresa);
