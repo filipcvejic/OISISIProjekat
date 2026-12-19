@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows;
 using Core.Model;
+using Core.Observer;
 using Core.Services;
 using WpfClient.Controllers;
 using WpfClient.DTO;
@@ -11,7 +12,7 @@ using System.ComponentModel;
 namespace WpfClient;
 
 // Preuzeto sa vezbi (MVCExample)
-public partial class MainWindow : Window
+public partial class MainWindow : Window, IObserver
 {
     public ObservableCollection<PosetilacDTO> Posetioci { get; set; }
     public PosetilacDTO? IzabraniPosetilac { get; set; }
@@ -44,6 +45,7 @@ public partial class MainWindow : Window
         Knjige = new ObservableCollection<KnjigaDTO>();
         Update();
 
+        _glavniController.Subscribe(this);
         DataContext = this;
         
         _sat = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };

@@ -1,9 +1,8 @@
 using Core.DAO;
 using Core.Model;
+using Core.Observer;
 
 namespace Core.Services;
-
-using Core.Observer;
 
 public class PodaciSajma
 {
@@ -17,7 +16,6 @@ public class PodaciSajma
     public IzdavacAutorDAO IzdavaciAutori { get; }
     public StavkaListeZeljaDAO ListaZelja { get; }
     public Subject PodaciSubject { get; }
-
 
     public PodaciSajma()
     {
