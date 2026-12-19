@@ -1,13 +1,15 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using Core.Model;
 
 namespace WpfClient.DTO;
 
 // Preuzeto sa vezbi (CRUDExample, VehicleDTO)
-public class AutorDTO : INotifyPropertyChanged
+public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
 {
     public int Id { get; set; }
+    public int AdresaId { get; set; }
 
     private string _ime = string.Empty;
     public string Ime
@@ -139,6 +141,94 @@ public class AutorDTO : INotifyPropertyChanged
             OnPropertyChanged();
         }
     }
+
+    public string Error => string.Empty;
+
+    private readonly Regex _telefonRegex = new Regex(@"^\+?[0-9 /-]{6,20}$");
+    private readonly Regex _emailRegex = new Regex(@"^[^@\s|]+@[^@\s|]+\.[^@\s|]+$");
+    private readonly Regex _licnaKartaRegex = new Regex(@"^[A-Za-z0-9]{6,12}$");
+
+    public string this[string columnName]
+    {
+        get
+        {
+            switch (columnName)
+            {
+                case nameof(Ime):
+                    return ProveriTekst(Ime);
+                case nameof(Prezime):
+                    return ProveriTekst(Prezime);
+                case nameof(DatumRodjenja):
+                    if (DatumRodjenja == null) return "Obavezno polje.";
+                    if (DatumRodjenja > DateTime.Today) return "Datum ne može biti u budućnosti.";
+                    break;
+                case nameof(Telefon):
+                    if (string.IsNullOrWhiteSpace(Telefon)) return "Obavezno polje.";
+                    if (!_telefonRegex.IsMatch(Telefon)) return "Neispravan broj telefona.";
+                    break;
+                case nameof(Email):
+                    if (string.IsNullOrWhiteSpace(Email)) return "Obavezno polje.";
+                    if (!_emailRegex.IsMatch(Email)) return "Neispravan email.";
+                    break;
+                case nameof(BrojLicneKarte):
+                    if (string.IsNullOrWhiteSpace(BrojLicneKarte)) return "Obavezno polje.";
+                    if (!_licnaKartaRegex.IsMatch(BrojLicneKarte)) return "Od 6 do 12 slova ili cifara.";
+                    break;
+                case nameof(GodineIskustva):
+                    if (GodineIskustva < 0 || GodineIskustva > 80) return "Godine iskustva moraju biti od 0 do 80.";
+                    break;
+                case nameof(Ulica):
+                    return ProveriTekst(Ulica);
+                case nameof(Broj):
+                    return ProveriTekst(Broj);
+                case nameof(Grad):
+                    return ProveriTekst(Grad);
+                case nameof(Drzava):
+                    return ProveriTekst(Drzava);
+            }
+
+            return string.Empty;
+        }
+    }
+
+    private static string ProveriTekst(string vrednost)
+    {
+        if (string.IsNullOrWhiteSpace(vrednost)) return "Obavezno polje.";
+        if (vrednost.Contains('|')) return "Znak '|' nije dozvoljen.";
+        return string.Empty;
+    }
+
+    private readonly string[] _validiranaSvojstva =
+    {
+        nameof(Ime), nameof(Prezime), nameof(DatumRodjenja), nameof(Telefon), nameof(Email), nameof(BrojLicneKarte),
+        nameof(GodineIskustva), nameof(Ulica), nameof(Broj), nameof(Grad), nameof(Drzava)
+    };
+
+    public bool IsValid
+    {
+        get
+        {
+            foreach (string svojstvo in _validiranaSvojstva)
+            {
+                if (this[svojstvo] != string.Empty) return false;
+            }
+
+            return true;
+        }
+    }
+
+    public Autor ToAutor()
+    {
+        return new Autor(Ime, Prezime, DatumRodjenja ?? DateTime.Today, AdresaId, Telefon, Email, BrojLicneKarte,
+            GodineIskustva)
+        { Id = Id };
+    }
+
+    public Adresa ToAdresa()
+    {
+        return new Adresa(Ulica, Broj, Grad, Drzava) { Id = AdresaId };
+    }
+
     public AutorDTO()
     {
     }
@@ -146,6 +236,7 @@ public class AutorDTO : INotifyPropertyChanged
     public AutorDTO(Autor autor)
     {
         Id = autor.Id;
+        AdresaId = autor.AdresaId;
         Ime = autor.Ime;
         Prezime = autor.Prezime;
         DatumRodjenja = autor.DatumRodjenja;
