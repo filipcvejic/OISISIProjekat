@@ -20,9 +20,20 @@ public class AutorController
         return _autorServis.DobaviSve();
     }
 
+    public Autor? PronadjiPoId(int id)
+    {
+        return _autorServis.PronadjiPoId(id);
+    }
+
     public void Dodaj(Autor autor, Adresa adresa)
     {
         autor.AdresaId = _adresaServis.PronadjiIliDodaj(adresa).Id;
         _autorServis.Dodaj(autor);
+    }
+
+    public void Izmeni(Autor autor, Adresa adresa)
+    {
+        autor.AdresaId = _adresaServis.PronadjiIliDodaj(adresa).Id;
+        _autorServis.Izmeni(autor);
     }
 }
