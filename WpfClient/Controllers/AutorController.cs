@@ -36,4 +36,9 @@ public class AutorController
         autor.AdresaId = _adresaServis.PronadjiIliDodaj(adresa).Id;
         _autorServis.Izmeni(autor);
     }
+
+    public void Obrisi(int id)
+    {
+        _autorServis.Obrisi(id);
+    }
 }

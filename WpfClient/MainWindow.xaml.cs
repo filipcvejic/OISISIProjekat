@@ -221,6 +221,29 @@ public partial class MainWindow : Window, IObserver
                 _posetilacController.Obrisi(IzabraniPosetilac.Id);
             }
         }
+        else if (tabovi.SelectedItem == tabAutori)
+        {
+            if (IzabraniAutor == null)
+            {
+                MessageBox.Show("Izaberite autora u tabeli.", "Brisanje", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBoxResult odgovor = MessageBox.Show(
+                $"Da li ste sigurni da želite da obrišete autora {IzabraniAutor.Ime} {IzabraniAutor.Prezime}?",
+                "Brisanje autora", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (odgovor == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    _autorController.Obrisi(IzabraniAutor.Id);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    MessageBox.Show(ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
     }
 
     private void Pretrazi_Click(object sender, RoutedEventArgs e)
