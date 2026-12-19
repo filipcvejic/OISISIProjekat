@@ -10,6 +10,8 @@ namespace WpfClient;
 // Preuzeto sa vezbi (MVCExample)
 public partial class MainWindow : Window
 {
+    public ObservableCollection<PosetilacDTO> Posetioci { get; set; }
+    public PosetilacDTO? IzabraniPosetilac { get; set; }
     public ObservableCollection<AutorDTO> Autori { get; set; }
     public AutorDTO? IzabraniAutor { get; set; }
     public ObservableCollection<KnjigaDTO> Knjige { get; set; }
@@ -17,6 +19,8 @@ public partial class MainWindow : Window
 
     private readonly AutorController _autorController;
     private readonly KnjigaController _knjigaController;
+    private readonly GlavniController _glavniController;
+    private readonly PosetilacController _posetilacController;
 
     public MainWindow()
     {
@@ -26,6 +30,8 @@ public partial class MainWindow : Window
         Height = SystemParameters.PrimaryScreenHeight * 3 / 4;
 
         PodaciSajma podaci = new PodaciSajma();
+        _posetilacController = new PosetilacController(podaci);
+        _glavniController = new GlavniController(podaci);
         _autorController = new AutorController(podaci);
         _knjigaController = new KnjigaController(podaci);
 
@@ -38,6 +44,9 @@ public partial class MainWindow : Window
 
     public void Update()
     {
+        Posetioci.Clear();
+        foreach (Posetilac posetilac in _posetilacController.DobaviSve()) Posetioci.Add(new PosetilacDTO(posetilac));
+
         Autori.Clear();
         foreach (Autor autor in _autorController.DobaviSve()) Autori.Add(new AutorDTO(autor));
 
