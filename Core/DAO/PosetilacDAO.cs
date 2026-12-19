@@ -67,4 +67,9 @@ public class PosetilacDAO
     {
         return _posetioci;
     }
+    
+    public void Sacuvaj()
+    {
+        _storage.Save(_posetioci);
+    }
 }

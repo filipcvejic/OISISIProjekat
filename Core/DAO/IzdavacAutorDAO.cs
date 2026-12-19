@@ -53,4 +53,9 @@ public class IzdavacAutorDAO
     {
         return _veze;
     }
+    
+    public void Sacuvaj()
+    {
+        _storage.Save(_veze);
+    }
 }

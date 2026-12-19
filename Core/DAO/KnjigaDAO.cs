@@ -76,5 +76,10 @@ public class KnjigaDAO
 
         _storage.Save(_knjige);
     }
+    
+    public void Sacuvaj()
+    {
+        _storage.Save(_knjige);
+    }
 }
 

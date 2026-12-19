@@ -66,5 +66,10 @@ public class AutorDAO
     {
         return _autori;
     }
+    
+    public void Sacuvaj()
+    {
+        _storage.Save(_autori);
+    }
 }
 

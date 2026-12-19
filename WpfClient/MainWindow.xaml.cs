@@ -1,24 +1,156 @@
-﻿using System.Text;
+﻿using System.Collections.ObjectModel;
 using System.Windows;
+using Core.Model;
+using Core.Observer;
+using Core.Services;
+using WpfClient.Controllers;
+using WpfClient.DTO;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using System.Windows.Threading;
+using System.ComponentModel;
+using WpfClient.View;
 
-namespace WpfClient
+namespace WpfClient;
+
+// Preuzeto sa vezbi (MVCExample)
+public partial class MainWindow : Window, IObserver
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    public ObservableCollection<PosetilacDTO> Posetioci { get; set; }
+    public PosetilacDTO? IzabraniPosetilac { get; set; }
+    public ObservableCollection<AutorDTO> Autori { get; set; }
+    public AutorDTO? IzabraniAutor { get; set; }
+    public ObservableCollection<KnjigaDTO> Knjige { get; set; }
+    public KnjigaDTO? IzabranaKnjiga { get; set; }
+
+    private readonly AutorController _autorController;
+    private readonly KnjigaController _knjigaController;
+    private readonly GlavniController _glavniController;
+    private readonly PosetilacController _posetilacController;
+    private readonly DispatcherTimer _sat;
+    private readonly IzdavacController _izdavacController;
+
+    public MainWindow()
     {
-        public MainWindow()
+        InitializeComponent();
+
+        Width = SystemParameters.PrimaryScreenWidth * 3 / 4;
+        Height = SystemParameters.PrimaryScreenHeight * 3 / 4;
+
+        PodaciSajma podaci = new PodaciSajma();
+        _posetilacController = new PosetilacController(podaci);
+        _glavniController = new GlavniController(podaci);
+        _autorController = new AutorController(podaci);
+        _knjigaController = new KnjigaController(podaci);
+        _izdavacController = new IzdavacController(podaci);
+
+        Posetioci = new ObservableCollection<PosetilacDTO>();
+        Autori = new ObservableCollection<AutorDTO>();
+        Knjige = new ObservableCollection<KnjigaDTO>();
+        Update();
+
+        _glavniController.Subscribe(this);
+        DataContext = this;
+        
+        _sat = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _sat.Tick += (s, e) => OsveziVreme();
+        _sat.Start();
+        OsveziVreme();
+        OsveziNazivTaba();
+    }
+    
+    private void OsveziVreme()
+    {
+        txtStatusVreme.Text = DateTime.Now.ToString("HH:mm dd.MM.yyyy.");
+    }
+
+    private void OsveziNazivTaba()
+    {
+        if (tabovi.SelectedItem is TabItem tab)
         {
-            InitializeComponent();
+            txtStatusNaziv.Text = $"Sajam knjiga - {tab.Header}";
         }
+    }
+
+    private void Tabovi_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (e.Source != tabovi) return;
+        OsveziNazivTaba();
+    }
+
+    public void Update()
+    {
+        Posetioci.Clear();
+        foreach (Posetilac posetilac in _posetilacController.DobaviSve()) Posetioci.Add(new PosetilacDTO(posetilac));
+
+        Autori.Clear();
+        foreach (Autor autor in _autorController.DobaviSve()) Autori.Add(new AutorDTO(autor));
+
+        Knjige.Clear();
+        foreach (Knjiga knjiga in _knjigaController.DobaviSve()) Knjige.Add(new KnjigaDTO(knjiga));
+    }
+    
+    private void Window_Closing(object? sender, CancelEventArgs e)
+    {
+        _glavniController.Sacuvaj();
+    }
+
+    private void Sacuvaj_Click(object sender, RoutedEventArgs e)
+    {
+        _glavniController.Sacuvaj();
+        MessageBox.Show("Podaci su sačuvani.", "Sačuvaj", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private void OtvoriPosetioce_Click(object sender, RoutedEventArgs e)
+    {
+        tabovi.SelectedItem = tabPosetioci;
+    }
+
+    private void OtvoriKnjige_Click(object sender, RoutedEventArgs e)
+    {
+        tabovi.SelectedItem = tabKnjige;
+    }
+
+    private void OtvoriAutore_Click(object sender, RoutedEventArgs e)
+    {
+        tabovi.SelectedItem = tabAutori;
+    }
+
+    private void OtvoriIzdavace_Click(object sender, RoutedEventArgs e)
+    {
+        UpravljanjeIzdavacima prozor = new UpravljanjeIzdavacima(_izdavacController);
+        prozor.Owner = this;
+        prozor.ShowDialog();
+    }
+
+    private void Zatvori_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    private void About_Click(object sender, RoutedEventArgs e)
+    {
+        string poruka = "Sajam knjiga, verzija 1.0\n\n" +
+                        "Aplikacija za referenta sajma knjiga. Omogućava rad sa posetiocima, autorima, " +
+                        "knjigama, kupovinama i izdavačima.\n\n" +
+                        "Autori:\n" +
+                        "Filip Cvejić - student Fakulteta tehničkih nauka u Novom Sadu.\n" +
+                        "Ognjen Kostadinović - student Fakulteta tehničkih nauka u Novom Sadu.";
+        MessageBox.Show(poruka, "O aplikaciji", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private void Novi_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    private void Izmeni_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    private void Obrisi_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    private void Pretrazi_Click(object sender, RoutedEventArgs e)
+    {
     }
 }
