@@ -36,4 +36,9 @@ public class PosetilacController
         posetilac.AdresaId = _adresaServis.PronadjiIliDodaj(adresa).Id;
         _posetilacServis.Izmeni(posetilac);
     }
+
+    public void Obrisi(int id)
+    {
+        _posetilacServis.Obrisi(id);
+    }
 }

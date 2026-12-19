@@ -167,6 +167,22 @@ public partial class MainWindow : Window, IObserver
 
     private void Obrisi_Click(object sender, RoutedEventArgs e)
     {
+        if (tabovi.SelectedItem == tabPosetioci)
+        {
+            if (IzabraniPosetilac == null)
+            {
+                MessageBox.Show("Izaberite posetioca u tabeli.", "Brisanje", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBoxResult odgovor = MessageBox.Show(
+                $"Da li ste sigurni da želite da obrišete posetioca {IzabraniPosetilac.Ime} {IzabraniPosetilac.Prezime}?",
+                "Brisanje posetioca", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (odgovor == MessageBoxResult.Yes)
+            {
+                _posetilacController.Obrisi(IzabraniPosetilac.Id);
+            }
+        }
     }
 
     private void Pretrazi_Click(object sender, RoutedEventArgs e)
