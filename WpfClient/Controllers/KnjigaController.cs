@@ -22,6 +22,11 @@ public class KnjigaController
         return _knjigaServis.DobaviSve();
     }
 
+    public Knjiga? PronadjiPoId(int id)
+    {
+        return _knjigaServis.PronadjiPoId(id);
+    }
+
     public List<Autor> DobaviAutore()
     {
         return _autorServis.DobaviSve();
@@ -35,5 +40,10 @@ public class KnjigaController
     public void Dodaj(Knjiga knjiga, int autorId)
     {
         _knjigaServis.Dodaj(knjiga, new List<int> { autorId });
+    }
+
+    public void Izmeni(Knjiga knjiga)
+    {
+        _knjigaServis.Izmeni(knjiga);
     }
 }

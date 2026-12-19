@@ -169,6 +169,19 @@ public partial class MainWindow : Window, IObserver
             prozor.Owner = this;
             prozor.ShowDialog();
         }
+        else if (tabovi.SelectedItem == tabKnjige)
+        {
+            Knjiga? knjiga = IzabranaKnjiga == null ? null : _knjigaController.PronadjiPoId(IzabranaKnjiga.Id);
+            if (knjiga == null)
+            {
+                MessageBox.Show("Izaberite knjigu u tabeli.", "Izmena", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            IzmeniKnjigu prozor = new IzmeniKnjigu(_knjigaController, knjiga);
+            prozor.Owner = this;
+            prozor.ShowDialog();
+        }
     }
 
     private void Obrisi_Click(object sender, RoutedEventArgs e)
