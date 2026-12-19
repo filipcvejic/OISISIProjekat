@@ -140,6 +140,12 @@ public partial class MainWindow : Window, IObserver
 
     private void Novi_Click(object sender, RoutedEventArgs e)
     {
+        if (tabovi.SelectedItem == tabPosetioci)
+        {
+            DodajPosetioca prozor = new DodajPosetioca(_posetilacController);
+            prozor.Owner = this;
+            prozor.ShowDialog();
+        }
     }
 
     private void Izmeni_Click(object sender, RoutedEventArgs e)

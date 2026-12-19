@@ -7,14 +7,22 @@ namespace WpfClient.Controllers;
 public class PosetilacController
 {
     private readonly PosetilacServis _posetilacServis;
+    private readonly AdresaServis _adresaServis;
 
     public PosetilacController(PodaciSajma podaci)
     {
         _posetilacServis = new PosetilacServis(podaci);
+        _adresaServis = new AdresaServis(podaci);
     }
 
     public List<Posetilac> DobaviSve()
     {
         return _posetilacServis.DobaviSve();
+    }
+
+    public void Dodaj(Posetilac posetilac, Adresa adresa)
+    {
+        posetilac.AdresaId = _adresaServis.PronadjiIliDodaj(adresa).Id;
+        _posetilacServis.Dodaj(posetilac);
     }
 }
