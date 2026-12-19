@@ -39,6 +39,7 @@ public partial class MainWindow : Window
         _autorController = new AutorController(podaci);
         _knjigaController = new KnjigaController(podaci);
 
+        Posetioci = new ObservableCollection<PosetilacDTO>();
         Autori = new ObservableCollection<AutorDTO>();
         Knjige = new ObservableCollection<KnjigaDTO>();
         Update();
