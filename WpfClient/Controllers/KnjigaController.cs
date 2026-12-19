@@ -46,4 +46,9 @@ public class KnjigaController
     {
         _knjigaServis.Izmeni(knjiga);
     }
+
+    public void Obrisi(int id)
+    {
+        _knjigaServis.Obrisi(id);
+    }
 }

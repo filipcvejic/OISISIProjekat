@@ -244,6 +244,22 @@ public partial class MainWindow : Window, IObserver
                 }
             }
         }
+        else if (tabovi.SelectedItem == tabKnjige)
+        {
+            if (IzabranaKnjiga == null)
+            {
+                MessageBox.Show("Izaberite knjigu u tabeli.", "Brisanje", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBoxResult odgovor = MessageBox.Show(
+                $"Da li ste sigurni da želite da obrišete knjigu \"{IzabranaKnjiga.Naziv}\"?",
+                "Brisanje knjige", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (odgovor == MessageBoxResult.Yes)
+            {
+                _knjigaController.Obrisi(IzabranaKnjiga.Id);
+            }
+        }
     }
 
     private void Pretrazi_Click(object sender, RoutedEventArgs e)
