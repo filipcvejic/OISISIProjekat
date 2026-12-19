@@ -34,6 +34,19 @@ public class PodaciSajma
 
         Povezi();
     }
+    
+    public void Sacuvaj()
+    {
+        Adrese.Sacuvaj();
+        Posetioci.Sacuvaj();
+        Autori.Sacuvaj();
+        Knjige.Sacuvaj();
+        Izdavaci.Sacuvaj();
+        Kupovine.Sacuvaj();
+        KnjigeAutori.Sacuvaj();
+        IzdavaciAutori.Sacuvaj();
+        ListaZelja.Sacuvaj();
+    }
 
     public void Povezi()
     {

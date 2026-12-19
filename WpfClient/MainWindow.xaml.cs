@@ -6,6 +6,7 @@ using WpfClient.Controllers;
 using WpfClient.DTO;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using System.ComponentModel;
 
 namespace WpfClient;
 
@@ -80,6 +81,11 @@ public partial class MainWindow : Window
 
         Knjige.Clear();
         foreach (Knjiga knjiga in _knjigaController.DobaviSve()) Knjige.Add(new KnjigaDTO(knjiga));
+    }
+    
+    private void Window_Closing(object? sender, CancelEventArgs e)
+    {
+        _glavniController.Sacuvaj();
     }
 
     private void Novi_Click(object sender, RoutedEventArgs e)

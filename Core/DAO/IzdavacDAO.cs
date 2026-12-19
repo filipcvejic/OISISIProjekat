@@ -72,4 +72,9 @@ public class IzdavacDAO
  
         _storage.Save(_izdavaci);
     }
+    
+    public void Sacuvaj()
+    {
+        _storage.Save(_posetioci);
+    }
 }

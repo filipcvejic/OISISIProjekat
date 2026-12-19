@@ -62,4 +62,9 @@ public class AdresaDAO
     {
         return _adrese;
     }
+    
+    public void Sacuvaj()
+    {
+        _storage.Save(_posetioci);
+    }
 }

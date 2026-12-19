@@ -73,4 +73,9 @@ public class KupovinaDAO
     {
         return _kupovine.FindAll(k => k.KnjigaId == knjigaId);
     }
+    
+    public void Sacuvaj()
+    {
+        _storage.Save(_posetioci);
+    }
 }

@@ -17,4 +17,9 @@ public class GlavniController
     {
         _podaci.PodaciSubject.Subscribe(observer);
     }
+    
+    public void Sacuvaj()
+    {
+        _podaci.Sacuvaj();
+    }
 }
