@@ -146,6 +146,12 @@ public partial class MainWindow : Window, IObserver
             prozor.Owner = this;
             prozor.ShowDialog();
         }
+        else if (tabovi.SelectedItem == tabKnjige)
+        {
+            DodajKnjigu prozor = new DodajKnjigu(_knjigaController);
+            prozor.Owner = this;
+            prozor.ShowDialog();
+        }
     }
 
     private void Izmeni_Click(object sender, RoutedEventArgs e)
