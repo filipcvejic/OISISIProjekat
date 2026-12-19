@@ -8,6 +8,7 @@ using WpfClient.DTO;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using System.ComponentModel;
+using WpfClient.View;
 
 namespace WpfClient;
 
@@ -26,6 +27,7 @@ public partial class MainWindow : Window, IObserver
     private readonly GlavniController _glavniController;
     private readonly PosetilacController _posetilacController;
     private readonly DispatcherTimer _sat;
+    private readonly IzdavacController _izdavacController;
 
     public MainWindow()
     {
@@ -39,6 +41,8 @@ public partial class MainWindow : Window, IObserver
         _glavniController = new GlavniController(podaci);
         _autorController = new AutorController(podaci);
         _knjigaController = new KnjigaController(podaci);
+        _knjigaController = new KnjigaController(podaci);
+        _izdavacController = new IzdavacController(podaci);
 
         Posetioci = new ObservableCollection<PosetilacDTO>();
         Autori = new ObservableCollection<AutorDTO>();
@@ -91,6 +95,50 @@ public partial class MainWindow : Window, IObserver
         _glavniController.Sacuvaj();
     }
 
+    private void Sacuvaj_Click(object sender, RoutedEventArgs e)
+    {
+        _glavniController.Sacuvaj();
+        MessageBox.Show("Podaci su sačuvani.", "Sačuvaj", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private void OtvoriPosetioce_Click(object sender, RoutedEventArgs e)
+    {
+        tabovi.SelectedItem = tabPosetioci;
+    }
+
+    private void OtvoriKnjige_Click(object sender, RoutedEventArgs e)
+    {
+        tabovi.SelectedItem = tabKnjige;
+    }
+
+    private void OtvoriAutore_Click(object sender, RoutedEventArgs e)
+    {
+        tabovi.SelectedItem = tabAutori;
+    }
+
+    private void OtvoriIzdavace_Click(object sender, RoutedEventArgs e)
+    {
+        UpravljanjeIzdavacima prozor = new UpravljanjeIzdavacima(_izdavacController);
+        prozor.Owner = this;
+        prozor.ShowDialog();
+    }
+
+    private void Zatvori_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    private void About_Click(object sender, RoutedEventArgs e)
+    {
+        string poruka = "Sajam knjiga, verzija 1.0\n\n" +
+                        "Aplikacija za referenta sajma knjiga. Omogućava rad sa posetiocima, autorima, " +
+                        "knjigama, kupovinama i izdavačima.\n\n" +
+                        "Autori:\n" +
+                        "Filip Cvejić - student Fakulteta tehničkih nauka u Novom Sadu.\n" +
+                        "Ognjen Kostadinović - student Fakulteta tehničkih nauka u Novom Sadu.";
+        MessageBox.Show(poruka, "O aplikaciji", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+    
     private void Novi_Click(object sender, RoutedEventArgs e)
     {
     }
