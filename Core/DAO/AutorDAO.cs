@@ -69,7 +69,7 @@ public class AutorDAO
     
     public void Sacuvaj()
     {
-        _storage.Save(_posetioci);
+        _storage.Save(_autori);
     }
 }
 

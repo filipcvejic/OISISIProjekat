@@ -76,6 +76,6 @@ public class KupovinaDAO
     
     public void Sacuvaj()
     {
-        _storage.Save(_posetioci);
+        _storage.Save(_kupovine);
     }
 }
