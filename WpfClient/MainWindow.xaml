@@ -41,7 +41,7 @@
             </StatusBarItem>
         </StatusBar>
 
-        <TabControl x:Name="tabovi" Margin="5">
+        <TabControl x:Name="tabovi" Margin="5" SelectionChanged="Tabovi_SelectionChanged">
             <TabItem x:Name="tabPosetioci" Header="Posetioci">
                 <DataGrid ItemsSource="{Binding Posetioci, UpdateSourceTrigger=PropertyChanged}"
                           SelectedItem="{Binding IzabraniPosetilac, UpdateSourceTrigger=PropertyChanged}"
