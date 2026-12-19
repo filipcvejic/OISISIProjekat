@@ -41,7 +41,6 @@ public partial class MainWindow : Window, IObserver
         _glavniController = new GlavniController(podaci);
         _autorController = new AutorController(podaci);
         _knjigaController = new KnjigaController(podaci);
-        _knjigaController = new KnjigaController(podaci);
         _izdavacController = new IzdavacController(podaci);
 
         Posetioci = new ObservableCollection<PosetilacDTO>();
@@ -138,7 +137,7 @@ public partial class MainWindow : Window, IObserver
                         "Ognjen Kostadinović - student Fakulteta tehničkih nauka u Novom Sadu.";
         MessageBox.Show(poruka, "O aplikaciji", MessageBoxButton.OK, MessageBoxImage.Information);
     }
-    
+
     private void Novi_Click(object sender, RoutedEventArgs e)
     {
     }
