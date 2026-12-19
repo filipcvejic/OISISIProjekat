@@ -21,6 +21,25 @@
             </Button>
         </ToolBar>
 
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBar.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                </ItemsPanelTemplate>
+            </StatusBar.ItemsPanel>
+            <StatusBarItem Grid.Column="0">
+                <TextBlock x:Name="txtStatusNaziv" />
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="1">
+                <TextBlock x:Name="txtStatusVreme" />
+            </StatusBarItem>
+        </StatusBar>
+
         <TabControl x:Name="tabovi" Margin="5">
             <TabItem x:Name="tabPosetioci" Header="Posetioci">
                 <DataGrid ItemsSource="{Binding Posetioci, UpdateSourceTrigger=PropertyChanged}"

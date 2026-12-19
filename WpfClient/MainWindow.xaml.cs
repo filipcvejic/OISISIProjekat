@@ -4,6 +4,8 @@ using Core.Model;
 using Core.Services;
 using WpfClient.Controllers;
 using WpfClient.DTO;
+using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace WpfClient;
 
@@ -21,6 +23,7 @@ public partial class MainWindow : Window
     private readonly KnjigaController _knjigaController;
     private readonly GlavniController _glavniController;
     private readonly PosetilacController _posetilacController;
+    private readonly DispatcherTimer _sat;
 
     public MainWindow()
     {
@@ -40,6 +43,31 @@ public partial class MainWindow : Window
         Update();
 
         DataContext = this;
+        
+        _sat = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _sat.Tick += (s, e) => OsveziVreme();
+        _sat.Start();
+        OsveziVreme();
+        OsveziNazivTaba();
+    }
+    
+    private void OsveziVreme()
+    {
+        txtStatusVreme.Text = DateTime.Now.ToString("HH:mm dd.MM.yyyy.");
+    }
+
+    private void OsveziNazivTaba()
+    {
+        if (tabovi.SelectedItem is TabItem tab)
+        {
+            txtStatusNaziv.Text = $"Sajam knjiga - {tab.Header}";
+        }
+    }
+
+    private void Tabovi_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (e.Source != tabovi) return;
+        OsveziNazivTaba();
     }
 
     public void Update()
