@@ -117,7 +117,7 @@ public class KnjigaDTO : INotifyPropertyChanged, IDataErrorInfo
             {
                 case nameof(Isbn):
                     if (string.IsNullOrWhiteSpace(Isbn)) return "Obavezno polje.";
-                    if (!_isbnRegex.IsMatch(Isbn.Replace("-", ""))) return "ISBN mora imati 10 ili 13 cifara.";
+                    if (!_isbnRegex.IsMatch(Isbn.Replace("-", ""))) return "ISBN mora imati tačno 10 ili 13 cifara.";
                     break;
                 case nameof(Naziv):
                     return ProveriTekst(Naziv);
