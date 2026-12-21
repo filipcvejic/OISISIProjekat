@@ -17,7 +17,7 @@ public class KupovinaDAO
  
     private int GenerisiId()
     {
-        if (_kupovine.Count == 0) return 0;
+        if (_kupovine.Count == 0) return 1;
         return _kupovine.Max(k => k.Id) + 1;
     }
  
