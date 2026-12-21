@@ -17,7 +17,7 @@ public class KnjigaDAO
 
     private int GenerisiId()
     {
-        if (_knjige.Count == 0) return 0;
+        if (_knjige.Count == 0) return 1;
         return _knjige.Max(k => k.Id) + 1;
     }
 

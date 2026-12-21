@@ -17,7 +17,7 @@ public class IzdavacDAO
  
     private int GenerisiId()
     {
-        if (_izdavaci.Count == 0) return 0;
+        if (_izdavaci.Count == 0) return 1;
         return _izdavaci.Max(i => i.Id) + 1;
     }
  

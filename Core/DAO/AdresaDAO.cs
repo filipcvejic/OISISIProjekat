@@ -17,7 +17,7 @@ public class AdresaDAO
 
     private int GenerisiId()
     {
-        if (_adrese.Count == 0) return 0;
+        if (_adrese.Count == 0) return 1;
         return _adrese.Max(a => a.Id) + 1;
     }
 

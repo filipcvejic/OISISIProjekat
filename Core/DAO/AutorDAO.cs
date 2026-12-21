@@ -17,7 +17,7 @@ public class AutorDAO
 
     private int GenerisiId()
     {
-        if (_autori.Count == 0) return 0;
+        if (_autori.Count == 0) return 1;
         return _autori.Max(a => a.Id) + 1;
     }
 

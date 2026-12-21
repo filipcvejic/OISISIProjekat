@@ -55,6 +55,10 @@ public partial class MainWindow : Window, IObserver
         _sat.Tick += (s, e) => OsveziVreme();
         _sat.Start();
         OsveziVreme();
+    }
+
+    private void Window_Loaded(object sender, RoutedEventArgs e)
+    {
         OsveziNazivTaba();
     }
     

@@ -17,7 +17,7 @@ public class PosetilacDAO
 
     private int GenerisiId()
     {
-        if (_posetioci.Count == 0) return 0;
+        if (_posetioci.Count == 0) return 1;
         return _posetioci.Max(p => p.Id) + 1;
     }
 
